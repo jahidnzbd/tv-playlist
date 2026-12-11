@@ -1,6 +1,6 @@
 #EXTM3U
 # 🇧🇩 Bangla channels
-# built 2026-12-11 04:24 UTC
+# built 2026-12-11 05:09 UTC
 # source: public free-to-air streams listed by the iptv-org project
 # paid, DRM-protected and account-token streams are not included
 
@@ -85,17 +85,11 @@ https://distro.ottlive.co.in/headlinestripura/headlinestripura/index.m3u8
 #EXTINF:-1 tvg-id="HighNews.in@SD" tvg-logo="https://pbs.twimg.com/profile_images/1104268476858937351/USUT4ykS_400x400.png" tvg-language="bengali" group-title="🇧🇩 Bangla",High News (480p)
 https://highmedia.livebox.co.in/HIGHNEWShls/LIVE.m3u8
 
-#EXTINF:-1 tvg-id="IqraBangla.uk@SD" tvg-logo="https://i.imgur.com/BZBZAeC.png" tvg-language="bengali" group-title="🇧🇩 Bangla",Iqra Bangla (576p)
-https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8
-
 #EXTINF:-1 tvg-id="JTBSClassic.in@Main" tvg-logo="https://jtbsclassic.dpdns.org/logo.png" tvg-language="bengali" group-title="🇧🇩 Bangla",JTBS Classic
 https://jtbsclassic.dpdns.org/live.m3u8
 
 #EXTINF:-1 tvg-id="KhushbooBangla.in@SD" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_KHUSHBOO_BANGLA/images/LOGO_HD/image.png" tvg-language="bengali" group-title="🇧🇩 Bangla",Khushboo Bangla (720p)
 https://cdn.pishow.tv/ott/live/1473/master.m3u8
-
-#EXTINF:-1 tvg-id="KolkataTV.in@SD" tvg-logo="https://dtil.tmsimg.com/assets/s143271_ld_h15_aa.png?lock=720x540" tvg-language="bengali" group-title="🇧🇩 Bangla",Kolkata TV (1080p)
-https://cdn.ottlive.co.in/kolkatatv/index.m3u8
 
 #EXTINF:-1 tvg-id="KTVBangla.in@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/channel/2f8e3b371c660faa2f43a7f0942948a4.png" tvg-language="bengali" group-title="🇧🇩 Bangla",KTV Bangla (1080p)
 https://stream.ottlive.co.in/ktvbangla/index.m3u8

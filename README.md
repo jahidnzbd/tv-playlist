@@ -39,6 +39,10 @@ re-host or redistribute them.
 Everything under `iptv/` instead comes from the [iptv-org](https://github.com/iptv-org/iptv) open project —
 free-to-air channels that are already publicly listed. Change `iptv/sources.json` to use a different mix.
 
+Measured on the public index (11,431 channels): **Toffee 0**, **Tapmad 0**, **Banglalink/Rabbithole 0**,
+**Ayna 33**. That is why only Ayna has a platform bucket — there is no publicly accessible Toffee or Tapmad
+feed to group. Their apps stream DRM/account-bound manifests, so they cannot be included at all.
+
 ## 🔁 How the update works
 
 | Job | Schedule | What it does |
@@ -67,6 +71,9 @@ network is more accurate than a US datacenter runner because some broadcasters b
 
 `scripts/build_playlist.py` decides in this order:
 
+0. **ayna** — the stream is served from `aynaott` / `aynascope`, so it gets its own platform bucket
+   (provider beats language). Add another platform by putting `("key", "Label")` in `GROUPS` and the domain in
+   `PROVIDERS`; nothing else needs changing.
 1. **sports** — sport keywords in the name/genre, or the sports source
 2. **bangla** — country `bd` or Bengali language
 3. **hindi** — country `in` or Hindi language
@@ -95,17 +102,18 @@ of the script — edit them and the next run re-groups everything.
 
 ## 📡 Grouped playlist (raw links)
 
-**2983 working channels** out of 4049 found (1066 dead links dropped) · checked 2026-12-11 04:24 UTC · auto-refreshed every 6 hours.
+**2982 working channels** out of 4049 found (1067 dead links dropped) · checked 2026-12-11 05:09 UTC · auto-refreshed every 6 hours.
 
 | Group | Channels | Raw link (paste into any IPTV player) |
 | --- | ---: | --- |
-| **Everything** | 2983 | `iptv/all.m3u` |
-| ⚽ Sports | 319 | `iptv/sports.m3u` |
-| 🇧🇩 Bangla | 72 | `iptv/bangla.m3u` |
-| 🇮🇳 Hindi | 728 | `iptv/hindi.m3u` |
-| 🌍 English | 501 | `iptv/english.m3u` |
-| 📰 News | 426 | `iptv/news.m3u` |
-| 🎬 Movies | 275 | `iptv/movies.m3u` |
+| **Everything** | 2982 | `iptv/all.m3u` |
+| ⚽ Sports | 317 | `iptv/sports.m3u` |
+| 🟣 Ayna | 2 | `iptv/ayna.m3u` |
+| 🇧🇩 Bangla | 70 | `iptv/bangla.m3u` |
+| 🇮🇳 Hindi | 726 | `iptv/hindi.m3u` |
+| 🌍 English | 500 | `iptv/english.m3u` |
+| 📰 News | 428 | `iptv/news.m3u` |
+| 🎬 Movies | 277 | `iptv/movies.m3u` |
 | 🧸 Kids | 176 | `iptv/kids.m3u` |
 | 🎵 Music | 445 | `iptv/music.m3u` |
 | 🕌 Religious | 10 | `iptv/religious.m3u` |

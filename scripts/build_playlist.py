@@ -36,6 +36,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 # Group order shown in the playlist and the README.
 GROUPS = [
     ("sports", "⚽ Sports"),
+    ("ayna", "🟣 Ayna"),
     ("bangla", "🇧🇩 Bangla"),
     ("hindi", "🇮🇳 Hindi"),
     ("english", "🌍 English"),
@@ -142,6 +143,15 @@ def has_any(haystack: str, words: tuple[str, ...]) -> bool:
 
 ENGLISH_COUNTRIES = {"us", "gb", "uk", "au", "ca", "nz", "ie"}
 
+# Platform groups: a channel served from one of these hosts gets its own bucket.
+# Only hosts that publish openly accessible HLS are listed. Toffee and Tapmad are
+# absent on purpose: they serve DRM/account-token streams only, which this repo
+# does not touch. If a public Toffee feed ever appears, add ("toffee", "🍊 Toffee")
+# to GROUPS and its domain here - nothing else needs to change.
+PROVIDERS = {
+    "ayna": ("aynaott", "aynascope"),
+}
+
 
 def genre_of(channel: dict) -> str:
     name = f"{channel.get('name', '')} {channel.get('group', '')}".lower()
@@ -168,6 +178,11 @@ def classify(channel: dict) -> str:
     """Sports first, then language buckets, then genre, then everything else."""
     country = (channel.get("country") or "").lower()
     language = (channel.get("language") or "").lower()
+
+    url = (channel.get("url") or "").lower()
+    for key, domains in PROVIDERS.items():
+        if any(domain in url for domain in domains):
+            return key
 
     genre = genre_of(channel)
     if genre == "sports":
@@ -327,7 +342,14 @@ def main() -> None:
 
     if args.from_cache:
         cached = json.loads((OUT_DIR / "channels.json").read_text(encoding="utf-8"))
-        alive = [dict(channel, group_key=channel["group"]) for channel in cached["channels"]]
+        # re-run the classifier so edits to PROVIDERS / keywords apply without re-testing
+        alive = [
+            dict(channel, group_key=classify({"name": channel["name"], "group": "", "url": channel["url"],
+                                              "language": channel.get("language", ""),
+                                              "country": channel.get("country", ""),
+                                              "source_genre": channel.get("source_genre", "")}))
+            for channel in cached["channels"]
+        ]
         channels = list(alive)
         found = int(cached.get("found") or len(alive))
         print(f"Rebuilt from iptv/channels.json: {len(alive)} live channels, nothing re-tested.")
@@ -413,6 +435,7 @@ def main() -> None:
                 "language": channel.get("language", ""),
                 "country": channel.get("country", ""),
                 "source": channel["source"],
+                "source_genre": channel.get("source_genre", ""),
             }
             for channel in sorted(alive, key=lambda item: (item["group_key"], item["name"].lower()))
         ],

@@ -1,6 +1,6 @@
 #EXTM3U
 # 🌍 English channels
-# built 2026-12-11 04:24 UTC
+# built 2026-12-11 05:09 UTC
 # source: public free-to-air streams listed by the iptv-org project
 # paid, DRM-protected and account-token streams are not included
 
@@ -537,9 +537,6 @@ https://jmp2.uk/plu-677f927554f43dad4b3258aa.m3u8
 
 #EXTINF:-1 tvg-id="GaundaPunjabTV.ca@SD" tvg-logo="https://i.imgur.com/ArRZRM3.png" group-title="🌍 English",Gaunda Punjab TV (720p)
 http://cdn6.live247stream.com/gaundapunjab/tv/playlist.m3u8
-
-#EXTINF:-1 tvg-id="GiggleMug.us@SD" tvg-logo="https://i.imgur.com/NbNHJXo.png" group-title="🌍 English",Giggle Mug (576p)
-https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8
 
 #EXTINF:-1 tvg-id="GirlfriendsFilms.us@SD" tvg-logo="https://i.imgur.com/hCcdrOv.png" group-title="🌍 English",Girlfriends Films
 https://jmp2.uk/plu-66ba1e4446762a000855cd87.m3u8

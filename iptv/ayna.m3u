@@ -1,0 +1,11 @@
+#EXTM3U
+# 🟣 Ayna channels
+# built 2026-12-11 05:09 UTC
+# source: public free-to-air streams listed by the iptv-org project
+# paid, DRM-protected and account-token streams are not included
+
+#EXTINF:-1 tvg-id="GiggleMug.us@SD" tvg-logo="https://i.imgur.com/NbNHJXo.png" group-title="🟣 Ayna",Giggle Mug (576p)
+https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8
+
+#EXTINF:-1 tvg-id="IqraBangla.uk@SD" tvg-logo="https://i.imgur.com/BZBZAeC.png" tvg-language="bengali" group-title="🟣 Ayna",Iqra Bangla (576p)
+https://tvsen3.aynaott.com/EuEy5mBW/index.m3u8
