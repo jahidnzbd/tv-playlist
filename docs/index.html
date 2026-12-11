@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapmad Repo Hub</title>
+<style>
+  :root {
+    --bg: #0c0f14;
+    --panel: #141922;
+    --panel-2: #1b222d;
+    --line: #26303d;
+    --text: #e6ecf4;
+    --muted: #8b98a9;
+    --accent: #35d39a;
+    --accent-2: #4a9eff;
+    --warn: #f0a44a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { padding: 32px 24px 20px; border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.3px; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 14px; min-width: 110px;
+  }
+  .stat b { display: block; font-size: 20px; }
+  .stat small { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px; }
+  .controls {
+    position: sticky; top: 0; z-index: 5; background: rgba(12,15,20,.94);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    padding: 12px 24px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  }
+  input[type=search], select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 9px 12px; font-size: 14px; outline: none;
+  }
+  input[type=search] { flex: 1 1 260px; }
+  input[type=search]:focus, select:focus { border-color: var(--accent-2); }
+  main { padding: 8px 24px 60px; }
+  section { margin-top: 30px; }
+  section > h2 {
+    font-size: 16px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px;
+  }
+  .count {
+    font-size: 12px; color: var(--muted); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 20px; padding: 1px 9px;
+  }
+  .blurb { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 7px;
+    transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: #3a495c; transform: translateY(-1px); }
+  .card .top { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+  .card .name {
+    font-weight: 600; font-size: 14.5px; min-width: 0;
+    overflow-wrap: anywhere; word-break: break-word; line-height: 1.35;
+  }
+  .card .owner { color: var(--muted); font-weight: 400; }
+  .card .desc { color: #b9c4d2; font-size: 13px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); align-items: center; }
+  .tag {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px;
+    border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--muted);
+  }
+  .tag.new { color: var(--accent); border-color: rgba(53,211,154,.4); background: rgba(53,211,154,.08); }
+  .tag.stale { color: var(--warn); border-color: rgba(240,164,74,.35); }
+  .tag.empty, .tag.archived { color: #e07070; border-color: rgba(224,112,112,.35); }
+  #empty { color: var(--muted); padding: 40px 0; }
+  footer { border-top: 1px solid var(--line); padding: 18px 24px; color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 520px) { header, .controls, main, footer { padding-left: 14px; padding-right: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🔎 <span>tapmad</span> Repo Hub</h1>
+    <div class="sub">Grouped index of every public GitHub repo matching <code>tapmad</code> — refreshed automatically.</div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <input type="search" id="search" placeholder="Filter by name, owner, description, language…" autocomplete="off">
+  <select id="sort">
+    <option value="stars">Sort: stars</option>
+    <option value="pushed">Sort: last push</option>
+    <option value="name">Sort: name</option>
+  </select>
+  <select id="group">
+    <option value="all">All groups</option>
+  </select>
+</div>
+
+<main class="wrap" id="out"></main>
+
+<footer>
+  <div class="wrap" id="foot">Loading…</div>
+</footer>
+
+<script>
+const state = { data: null, q: "", sort: "stars", group: "all" };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (s) => (s ? s.slice(0, 10) : "—");
+
+function flags(r, fresh) {
+  const out = [];
+  if (fresh && fresh.has(r.full_name.toLowerCase())) out.push("new");
+  if (r.is_empty) out.push("empty");
+  if (r.archived) out.push("archived");
+  if (r.is_fork) out.push("fork");
+  if (r.pushed_at && (Date.now() - new Date(r.pushed_at)) > 180 * 864e5) out.push("stale");
+  return out;
+}
+
+function draw() {
+  const { data } = state;
+  const fresh = new Set((data.new_since_last_sync || []).map((n) => n.toLowerCase()));
+  const term = state.q.trim().toLowerCase();
+  const rows = data.repos.filter((r) => {
+    if (state.group !== "all" && r.category !== state.group) return false;
+    if (!term) return true;
+    return (r.full_name + " " + (r.description || "") + " " + (r.language || "") + " " + (r.topics || []).join(" "))
+      .toLowerCase().includes(term);
+  });
+
+  rows.sort((a, b) => {
+    if (state.sort === "name") return a.full_name.toLowerCase().localeCompare(b.full_name.toLowerCase());
+    if (state.sort === "pushed") return String(b.pushed_at).localeCompare(String(a.pushed_at));
+    return (b.stars - a.stars) || a.full_name.toLowerCase().localeCompare(b.full_name.toLowerCase());
+  });
+
+  const groups = groupDefs.filter((g) => state.group === "all" ? rows.some((r) => r.category === g.key) : g.key === state.group);
+  let html = "";
+  let shown = 0;
+
+  for (const g of groups) {
+    const items = rows.filter((r) => r.category === g.key);
+    if (!items.length) continue;
+    shown += items.length;
+    html += `<section><h2>${g.icon} ${esc(g.title)} <span class="count">${items.length}</span></h2>
+      <p class="blurb">${esc(g.blurb)}</p><div class="cards">`;
+    for (const r of items) {
+      const tags = flags(r, fresh).map((f) => `<span class="tag ${f}">${f}</span>`).join("");
+      html += `<div class="card">
+        <div class="top">
+          <a class="name" href="${esc(r.html_url)}" target="_blank" rel="noreferrer">
+            <span class="owner">${esc(r.owner)}/</span>${esc(r.name)}</a>
+        </div>
+        <p class="desc">${esc(r.description) || "<em>no description</em>"}</p>
+        <div class="meta">
+          <span>★ ${r.stars}</span><span>⑂ ${r.forks}</span>
+          <span>${esc(r.language || "—")}</span>
+          <span>pushed ${day(r.pushed_at)}</span>
+          ${tags}
+        </div></div>`;
+    }
+    html += "</div></section>";
+  }
+
+  if (!shown) html = `<p id="empty">No repository matches “${esc(state.q)}”.</p>`;
+  document.getElementById("out").innerHTML = html;
+}
+
+function boot(data) {
+  state.data = data;
+  window.groupDefs = data.groups;
+  const counts = data.counts || {};
+  const cards = [
+    ["Found", data.total_count],
+    ["Indexed", data.indexed],
+    ["Groups", Object.values(counts).filter(Boolean).length],
+    ["New", (data.new_since_last_sync || []).length],
+  ];
+  document.getElementById("stats").innerHTML = cards
+    .map(([l, v]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join("");
+
+  const select = document.getElementById("group");
+  for (const g of data.groups) {
+    if (!counts[g.key]) continue;
+    const o = document.createElement("option");
+    o.value = g.key;
+    o.textContent = `${g.icon} ${g.title} (${counts[g.key]})`;
+    select.appendChild(o);
+  }
+
+  document.getElementById("foot").innerHTML =
+    `Last sync <b>${esc(data.generated_at.replace("T", " ").replace("Z", " UTC"))}</b> · ` +
+    `source <a href="https://github.com/search?q=${encodeURIComponent(data.query)}&type=repositories" target="_blank" rel="noreferrer">github.com/search?q=${esc(data.query)}</a> · ` +
+    `data <a href="data/repos.json">repos.json</a>`;
+
+  draw();
+}
+
+document.getElementById("search").addEventListener("input", (e) => { state.q = e.target.value; draw(); });
+document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; draw(); });
+document.getElementById("group").addEventListener("change", (e) => { state.group = e.target.value; draw(); });
+
+fetch("data/repos.json", { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(boot)
+  .catch((err) => {
+    document.getElementById("out").innerHTML =
+      `<p id="empty">Could not load <code>data/repos.json</code> (${esc(err.message)}).<br>
+       Opening this file directly from disk blocks the fetch — run
+       <code>python -m http.server -d docs</code> and open <code>http://localhost:8000</code>,
+       or view it on GitHub Pages.</p>`;
+  });
+</script>
+</body>
+</html>

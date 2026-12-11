@@ -1,0 +1,95 @@
+{
+  "queries": ["tapmad"],
+  "per_page": 100,
+  "max_pages": 10,
+  "categories": [
+    {
+      "key": "playlists",
+      "icon": "📺",
+      "title": "Auto-Update Playlists & IPTV Aggregators",
+      "blurb": "Repos that publish Tapmad channel/M3U lists and refresh them on their own.",
+      "keywords": ["playlist", "m3u", "m3u8", "iptv", "auto-update", "auto_update", "auto update", "xtream", "channels"]
+    },
+    {
+      "key": "clones",
+      "icon": "🎨",
+      "title": "Website & App Clones",
+      "blurb": "UI clones, practice builds and front-end experiments modelled on the Tapmad product.",
+      "keywords": ["clone", "website", "web", "react", "mern", "heroku", "task"]
+    },
+    {
+      "key": "admin",
+      "icon": "🛠️",
+      "title": "Admin Panels & Dashboards",
+      "blurb": "Back-office tooling, dashboards and panel UIs built around Tapmad data.",
+      "keywords": ["admin", "dashboard", "panel", "cms"]
+    },
+    {
+      "key": "data",
+      "icon": "📊",
+      "title": "Data, Case Studies & Reconciliation",
+      "blurb": "Analytics work, payment reconciliation scripts and hiring case studies.",
+      "keywords": ["case study", "casestudy", "case_study", "reconciliation", "reconcile", "analytics", "dataset"]
+    },
+    {
+      "key": "tools",
+      "icon": "🔧",
+      "title": "Apps, Tools & Integrations",
+      "blurb": "Native apps, MCP servers, anti-piracy platforms and internal portals.",
+      "keywords": ["mcp", "anti-piracy", "piracy", "career", "portal", "ios", "android", "sdk", "scraper", "search"]
+    },
+    {
+      "key": "other",
+      "icon": "📦",
+      "title": "Other / Unclassified",
+      "blurb": "No description or no confident keyword match. Add an entry to `overrides` in config.json to pin it.",
+      "keywords": []
+    }
+  ],
+  "overrides": {
+    "sm-monirulislam/Tapmad_Auto_Update_Playlist": "playlists",
+    "bushmr263-ship-it/Tapmad_Auto_Update_Playlist": "playlists",
+    "hoangcon1808/Tapmad_Auto_Update_Playlist": "playlists",
+    "ryhanfxbd/Tapmad-Auto-Update": "playlists",
+    "ekakimanik/tapmad-auto-sports": "playlists",
+    "stoneshoron/Tapmad": "playlists",
+    "azamstv00-cpu/Public_Iptv_Channels": "playlists",
+
+    "mafgit/tapmad-clone": "clones",
+    "hmtdev0/tapmad-com-clone": "clones",
+    "Talha-TN/tapmad-clone": "clones",
+    "malianwer/tapmad_clone": "clones",
+    "KaamalVN/TapMadness": "clones",
+    "mujee7/TapMAD-Website": "clones",
+    "kiranfatima013/Tapmad_Project": "clones",
+    "khizersh/tapmad-heroku": "clones",
+    "aaqibanees/tapmad-task": "clones",
+    "amq001/tapmad": "clones",
+    "jibon02khan/Tapmad": "clones",
+    "pakistancricket4518-maker/tapmadpk": "clones",
+    "tapmad-afk/tapmad": "clones",
+    "sefruitlifeid-arch/tapmade": "clones",
+    "arr4gantt/tapmade": "clones",
+    "Sachin-programs/tapmadi": "clones",
+
+    "khizersh/tapmad-dashboard": "admin",
+    "muhammadsaleem212/adminPanelTapmad": "admin",
+    "muhammadsaleem212/tapmadAdminPanel": "admin",
+    "saleem212/tapmadAdminDashboard": "admin",
+
+    "S-A-Ismail/tapmad-reconciliation": "data",
+    "SyedImaz/tapmad-payments-reconciliation": "data",
+    "nomi96/Tapmad_Case_Study": "data",
+    "Mahmood18/tapmad_casestudy": "data",
+
+    "Adiuk24/tapmad-fb-mcp": "tools",
+    "Adiuk24/tapmad-anti-piracy": "tools",
+    "Adiuk24/tapmad_career_portal": "tools",
+    "tapanKr277/DevSearch": "tools",
+    "pashanaeem/tampad": "tools",
+    "pashanaeem/tapmad-ios": "tools",
+
+    "srhady/tapmad-bd": "other",
+    "tuhinsaem/tapmad-bd": "other"
+  }
+}

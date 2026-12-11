@@ -1,0 +1,72 @@
+{
+  "_comment": "Public, free-to-air IPTV indexes from the iptv-org open-source project. No paid/DRM-protected services. Language sources run first so channels keep their language tag; add or remove URLs here and the builder re-merges everything.",
+  "sources": [
+    {
+      "name": "Bengali (language)",
+      "category": "language",
+      "language": "bengali",
+      "url": "https://iptv-org.github.io/iptv/languages/ben.m3u"
+    },
+    {
+      "name": "Hindi (language)",
+      "category": "language",
+      "language": "hindi",
+      "url": "https://iptv-org.github.io/iptv/languages/hin.m3u"
+    },
+    {
+      "name": "Bangladesh",
+      "category": "country",
+      "url": "https://iptv-org.github.io/iptv/countries/bd.m3u"
+    },
+    {
+      "name": "India",
+      "category": "country",
+      "url": "https://iptv-org.github.io/iptv/countries/in.m3u"
+    },
+    {
+      "name": "Pakistan",
+      "category": "country",
+      "url": "https://iptv-org.github.io/iptv/countries/pk.m3u"
+    },
+    {
+      "name": "Nepal",
+      "category": "country",
+      "url": "https://iptv-org.github.io/iptv/countries/np.m3u"
+    },
+    {
+      "name": "Sri Lanka",
+      "category": "country",
+      "url": "https://iptv-org.github.io/iptv/countries/lk.m3u"
+    },
+    {
+      "name": "Sports",
+      "category": "genre",
+      "genre": "sports",
+      "url": "https://iptv-org.github.io/iptv/categories/sports.m3u"
+    },
+    {
+      "name": "News",
+      "category": "genre",
+      "genre": "news",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u"
+    },
+    {
+      "name": "Movies",
+      "category": "genre",
+      "genre": "movies",
+      "url": "https://iptv-org.github.io/iptv/categories/movies.m3u"
+    },
+    {
+      "name": "Music",
+      "category": "genre",
+      "genre": "music",
+      "url": "https://iptv-org.github.io/iptv/categories/music.m3u"
+    },
+    {
+      "name": "Kids",
+      "category": "genre",
+      "genre": "kids",
+      "url": "https://iptv-org.github.io/iptv/categories/kids.m3u"
+    }
+  ]
+}
