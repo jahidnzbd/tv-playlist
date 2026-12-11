@@ -5,3 +5,6 @@ venv/
 .env
 .DS_Store
 Thumbs.db
+
+# personal playlists / tokens - never committed
+private/
